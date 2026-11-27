@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NUBIFREE – Free access to NUBI VOICE</title>
+<style>
+:root{--bg:#fbf7f1;--surface:#fff;--text:#1d1a17;--muted:#6b645c;--accent:#e4572e;--accent2:#1b7f79;--line:#e8e0d5;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15120f;--surface:#211d19;--text:#f4eee6;--muted:#a79d90;--accent:#ff7a52;--accent2:#43c3ba;--line:#3a332c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15120f;--surface:#211d19;--text:#f4eee6;--muted:#a79d90;--accent:#ff7a52;--accent2:#43c3ba;--line:#3a332c;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+header{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+.logo{font-weight:800;font-size:1.35rem;letter-spacing:-.02em}.logo span{color:var(--accent)}
+.logo small{display:block;font-size:.65rem;font-weight:600;color:var(--muted);letter-spacing:.12em}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button,.chip,.btn{font:inherit;cursor:pointer;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);padding:7px 14px;font-size:.88rem}
+nav button.on,.chip.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+.btn{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600;text-decoration:none;display:inline-block}
+.btn.alt{background:transparent;color:var(--text);border-color:var(--line)}
+.hero{padding:34px 0 22px}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.05;margin:0 0 12px;letter-spacing:-.03em}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{max-width:600px;color:var(--muted);font-size:1.05rem;margin:0 0 18px}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 18px;min-width:120px}
+.stat b{font-size:1.5rem;display:block;color:var(--accent2)}.stat span{font-size:.8rem;color:var(--muted)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0}
+.tools input[type=search]{flex:1;min-width:200px;font:inherit;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-bottom:34px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{height:130px;display:flex;align-items:flex-end;justify-content:space-between;padding:12px;color:#fff;font-weight:700;font-size:.8rem}
+.thumb i{font-style:normal;font-size:2rem}
+.card .body{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{margin:0;font-size:1.02rem}.card p{margin:0;color:var(--muted);font-size:.86rem;flex:1}
+.row{display:flex;gap:8px;align-items:center;margin-top:8px}
+.heart{border:1px solid var(--line);background:transparent;border-radius:50%;width:38px;height:38px;cursor:pointer;font-size:1.05rem;color:var(--muted)}
+.heart.on{color:var(--accent);border-color:var(--accent)}
+.empty{padding:40px;text-align:center;color:var(--muted);grid-column:1/-1}
+section.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:34px}
+section.panel h2{margin:0 0 6px}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:14px}
+form input,form select,form textarea{font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);width:100%}
+form .full{grid-column:1/-1}
+.sdgs{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.sdg{border-radius:12px;padding:10px 14px;color:#fff;font-size:.85rem;font-weight:600;max-width:230px}
+.hide{display:none}
+footer{padding:26px 0 40px;color:var(--muted);font-size:.85rem;text-align:center;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo">NUBI<span>FREE</span><small>FROM NUBI VOICE</small></div>
+  <nav id="nav">
+    <button class="on" data-v="home">Watch</button>
+    <button data-v="saved">Saved ♥</button>
+    <button data-v="creator">Creator</button>
+    <button data-v="about">Impact</button>
+  </nav>
+</header>
+
+<div id="home">
+  <div class="hero">
+    <h1>Every voice deserves to be heard. <em>Always free.</em></h1>
+    <p>NUBIFREE brings you NUBI VOICE episodes, vlogs and gigs in one place – no subscription, no hidden fees, no sign-up. Built for fans who need inspiration the most.</p>
+    <a class="btn" href="#library" onclick="document.getElementById('library').scrollIntoView({behavior:'smooth'});return false">Start watching</a>
+    <div class="stats">
+      <div class="stat"><b>0</b><span>subscription fee</span></div>
+      <div class="stat"><b id="sTotal">0</b><span>free videos</span></div>
+      <div class="stat"><b id="sSaved">0</b><span>your saved</span></div>
+    </div>
+  </div>
+  <div id="library" class="tools">
+    <input type="search" id="q" placeholder="Search episodes, vlogs, gigs…" aria-label="Search">
+  </div>
+  <div class="chips" id="cats"></div>
+  <div class="grid" id="grid" style="margin-top:16px"></div>
+</div>
+
+<div id="saved" class="hide"><h2 style="margin-top:30px">Your saved videos</h2><div class="grid" id="savedGrid"></div></div>
+
+<div id="creator" class="hide">
+  <section class="panel" style="margin-top:26px">
+    <h2>Creator corner</h2>
+    <p style="color:var(--muted);margin:0">Add a new episode, vlog or gig. Paste the link from YouTube, TikTok, Instagram or Facebook and fans can watch it free on NUBIFREE. Items you add are kept in this browser.</p>
+    <form id="addForm">
+      <input name="title" placeholder="Title" required maxlength="80">
+      <select name="cat"><option>Episodes</option><option>Vlogs</option><option>Gigs</option><option>Inspiration</option></select>
+      <select name="plat"><option>YouTube</option><option>TikTok</option><option>Instagram</option><option>Facebook</option></select>
+      <input name="url" type="url" placeholder="https://link-to-video" required class="full">
+      <textarea name="desc" rows="2" placeholder="Short description" class="full" maxlength="160"></textarea>
+      <button class="btn full" type="submit">Publish on NUBIFREE</button>
+    </form>
+    <p id="msg" style="color:var(--accent2);font-weight:600"></p>
+    <button class="btn alt" id="reset">Reset to starter content</button>
+  </section>
+</div>
+
+<div id="about" class="hide">
+  <section class="panel" style="margin-top:26px">
+    <h2>Why NUBIFREE exists</h2>
+    <p style="color:var(--muted)">NUBI VOICE shares inspirational and motivational stories, but paywalls and subscription fees keep many vulnerable fans away. NUBIFREE removes that barrier so anyone with a phone and a connection can learn, grow and feel seen. It also widens access to knowledge and encouragement for people who are often left behind, including displaced and skilled refugee communities.</p>
+    <div class="sdgs">
+      <div class="sdg" style="background:#c5192d">SDG 4 · Quality education: free learning through stories</div>
+      <div class="sdg" style="background:#a21942">SDG 8 · Decent work: career inspiration and visibility</div>
+      <div class="sdg" style="background:#dd1367">SDG 10 · Reduced inequalities: access with no fee</div>
+      <div class="sdg" style="background:#00689d">SDG 16 · Inclusive institutions: open information</div>
+      <div class="sdg" style="background:#19486a">SDG 17 · Partnerships: creators, fans and sponsors</div>
+    </div>
+  </section>
+  <section class="panel">
+    <h2>How it stays free</h2>
+    <p style="color:var(--muted);margin:0">Content stays on the creator's own channels, so NUBIFREE has no hosting or subscription cost. Support comes from voluntary sponsors, partner shout-outs and community goodwill – never from fans' pockets.</p>
+  </section>
+</div>
+
+<footer>© 2026 NUBIFREE · A NUBI VOICE project · Free for everyone, always.</footer>
+</div>
+
+<script>
+var KEY_ITEMS="nubifree_items_v1",KEY_FAV="nubifree_fav_v1";
+var STARTER=[
+ {id:"s1",title:"Rising Above: A Story of Resilience",cat:"Episodes",plat:"YouTube",url:"https://www.youtube.com",desc:"A candid conversation on turning hardship into purpose."},
+ {id:"s2",title:"Dream Big, Start Small",cat:"Inspiration",plat:"TikTok",url:"https://www.tiktok.com",desc:"A quick motivational boost to start your week."},
+ {id:"s3",title:"Behind the Mic: A Day with NUBI",cat:"Vlogs",plat:"Instagram",url:"https://www.instagram.com",desc:"See how an episode of NUBI VOICE comes to life."},
+ {id:"s4",title:"Live Gig: Community Night",cat:"Gigs",plat:"Facebook",url:"https://www.facebook.com",desc:"Highlights from our latest live community event."},
+ {id:"s5",title:"Skills Over Circumstances",cat:"Episodes",plat:"YouTube",url:"https://www.youtube.com",desc:"Guests share how skills opened new doors."},
+ {id:"s6",title:"Hope Is a Habit",cat:"Inspiration",plat:"Instagram",url:"https://www.instagram.com",desc:"Small daily practices that keep hope alive."}
+];
+var COLORS={Episodes:"linear-gradient(135deg,#e4572e,#f2a541)",Vlogs:"linear-gradient(135deg,#1b7f79,#6bc6a8)",Gigs:"linear-gradient(135deg,#6a4c93,#c06c84)",Inspiration:"linear-gradient(135deg,#2b59c3,#6fb1fc)"};
+var ICONS={Episodes:"🎙️",Vlogs:"🎬",Gigs:"🎤",Inspiration:"✨"};
+function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var items=load(KEY_ITEMS,null)||STARTER.slice(),favs=load(KEY_FAV,[]),cat="All";
+function $(id){return document.getElementById(id)}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function card(it){
+  var c=el("div","card"),t=el("div","thumb");t.style.background=COLORS[it.cat]||COLORS.Episodes;
+  t.appendChild(el("span","",it.plat+" · "+it.cat));t.appendChild(el("i","",ICONS[it.cat]||"🎙️"));
+  var b=el("div","body");b.appendChild(el("h3","",it.title));b.appendChild(el("p","",it.desc||"Watch free on NUBIFREE."));
+  var r=el("div","row"),a=el("a","btn","▶ Watch free");a.href=it.url;a.target="_blank";a.rel="noopener";
+  var h=el("button","heart"+(favs.indexOf(it.id)>-1?" on":""),"♥");h.title="Save";h.setAttribute("aria-label","Save video");
+  h.onclick=function(){var i=favs.indexOf(it.id);if(i>-1)favs.splice(i,1);else favs.push(it.id);save(KEY_FAV,favs);render()};
+  r.appendChild(a);r.appendChild(h);
+  if(it.id.charAt(0)==="u"){var d=el("button","heart","✕");d.title="Remove";d.onclick=function(){items=items.filter(function(x){return x.id!==it.id});save(KEY_ITEMS,items);render()};r.appendChild(d)}
+  b.appendChild(r);c.appendChild(t);c.appendChild(b);return c}
+function fill(g,list,msg){g.textContent="";if(!list.length){g.appendChild(el("div","empty",msg));return}list.forEach(function(i){g.appendChild(card(i))})}
+function render(){
+  var q=$("q").value.trim().toLowerCase();
+  var list=items.filter(function(i){return(cat==="All"||i.cat===cat)&&(!q||(i.title+" "+(i.desc||"")+" "+i.plat).toLowerCase().indexOf(q)>-1)});
+  fill($("grid"),list,"No videos found. Try another search.");
+  fill($("savedGrid"),items.filter(function(i){return favs.indexOf(i.id)>-1}),"Nothing saved yet. Tap ♥ on any video.");
+  $("sTotal").textContent=items.length;$("sSaved").textContent=favs.length;
+  var cs=$("cats");cs.textContent="";["All","Episodes","Vlogs","Gigs","Inspiration"].forEach(function(c){var b=el("button","chip"+(c===cat?" on":""),c);b.onclick=function(){cat=c;render()};cs.appendChild(b)})}
+$("q").oninput=render;
+$("nav").onclick=function(e){var v=e.target.getAttribute("data-v");if(!v)return;
+  ["home","saved","creator","about"].forEach(function(x){$(x).classList.toggle("hide",x!==v)});
+  Array.prototype.forEach.call($("nav").children,function(b){b.classList.toggle("on",b===e.target)});window.scrollTo(0,0)};
+$("addForm").onsubmit=function(e){e.preventDefault();var f=e.target;
+  items.unshift({id:"u"+Date.now(),title:f.title.value.trim(),cat:f.cat.value,plat:f.plat.value,url:f.url.value.trim(),desc:f.desc.value.trim()});
+  save(KEY_ITEMS,items);f.reset();$("msg").textContent="Published! Fans can now watch it free on the Watch tab.";render()};
+$("reset").onclick=function(){items=STARTER.slice();favs=[];save(KEY_ITEMS,items);save(KEY_FAV,favs);$("msg").textContent="Reset to starter content.";render()};
+render();
+</script>
+</body>
+</html>
